@@ -29,7 +29,14 @@ pub fn build(b: *std.Build) void {
     gen_step.dependOn(&gen_bindings_file.step);
     gen_step.dependOn(&gen_translate_file.step);
 
-    // Build and link EXE to SDL3
+    // SDL3 dependency
+    const sdl_dep = b.dependency("sdl", .{
+        .target = target,
+        .optimize = std.builtin.OptimizeMode.ReleaseFast,
+    });
+    const libsdl = sdl_dep.artifact("SDL3");
+
+    // Build EXE and link to SDL3
     const exe = b.addExecutable(.{
         .name = "sdl_test",
         .root_module = b.createModule(.{
@@ -40,12 +47,10 @@ pub fn build(b: *std.Build) void {
     });
     exe.step.dependOn(generated.step);
     exe.root_module.addImport("sdl", generated.bindings_module);
-    exe.root_module.addLibraryPath(b.path("lib"));
-    exe.root_module.linkSystemLibrary("sdl3", .{
-        .needed = true,
-        .preferred_link_mode = if (target.result.os.tag == .windows) .dynamic else .static,
-    });
+    exe.root_module.linkLibrary(libsdl);
     b.installArtifact(exe);
-    
-    if (target.result.os.tag == .windows) b.installBinFile("lib/SDL3.dll", "SDL3.dll");
+
+    const run_exe = b.addRunArtifact(exe);
+    const run_step = b.step("run", "Run the executable");
+    run_step.dependOn(&run_exe.step);
 }

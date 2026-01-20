@@ -1,0 +1,12 @@
+.{
+    .name = .zig_bindgen,
+    .version = "0.15.2",
+    .dependencies = .{
+        .sdl = .{
+            .url = "git+https://github.com/castholm/SDL.git#887fa805e40d5c7bb3955ae69b89ed566c6a0471",
+            .hash = "sdl-0.4.0+3.4.0-SDL--rq2owEZsySGuHCuVJ9naEvH3i3e_pyUIjziBtJ-",
+        },
+    },
+    .paths = .{""},
+    .fingerprint = 0xb0703d18864a64e0,
+}

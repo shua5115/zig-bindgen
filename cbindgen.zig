@@ -108,11 +108,12 @@ pub fn generateBindings(b: *std.Build, translated_c: *std.Build.Step.TranslateC,
     result.bindings_file = gen_exe.captureStdOut(); // sets gen_exe.captured_stdout internally, needs to run first
     // need to make output file name end in .zig so build system recognizes it as source code
     // this would otherwise cause @import to fail without identifying this as the root of the problem
-    const gen_original_filename = gen_exe.captured_stdout.?.basename;
-    const gen_output_filename = b.allocator.alloc(u8, gen_original_filename.len + 4) catch @panic("OOM");
-    @memcpy(gen_output_filename[0..gen_original_filename.len], gen_original_filename);
-    @memcpy(gen_output_filename[gen_original_filename.len..], ".zig");
-    gen_exe.captured_stdout.?.basename = gen_output_filename;
+    // const gen_original_filename = gen_exe.captured_stdout.?.basename;
+    // const gen_output_filename = b.allocator.alloc(u8, gen_original_filename.len + 4) catch @panic("OOM");
+    // @memcpy(gen_output_filename[0..gen_original_filename.len], gen_original_filename);
+    // @memcpy(gen_output_filename[gen_original_filename.len..], ".zig");
+    // gen_exe.captured_stdout.?.basename = gen_output_filename;
+    gen_exe.captured_stdout.?.basename = "stdout.zig";
 
     result.bindings_module = b.createModule(.{
         .root_source_file = result.bindings_file,
